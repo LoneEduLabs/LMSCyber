@@ -9,7 +9,7 @@
      extensions    extra .js files loaded on every page, e.g. ["my-agent.js"]
      commandLabs   Cyber Command Center labs, id "WK-<week>-L<n>"  -> week card button LAB-n (weeks in book.commandLabWeeks)
      flowcharts    Flowchart Tool, key "Week<n>-Flowchart"           -> LAB-3 button of week n+1 (weeks in book.flowchartWeeks)
-                   keys Week10..Week16-Flowchart have a "week" field -> the last button HW-CYBER FLOWCHART of that same week (book.flowchartHwWeeks)
+                   keys Week10..Week17-Flowchart have a "week" field -> the last button HW-CYBER FLOWCHART of that same week (book.flowchartHwWeeks)
      roleplay      Roleplay Control Room (roles, stations, tests)
      cmdLab        CMD Role Labs (intro steps, labs, file systems)
      worksheets    guide-based labs on the weeks page: "guides" (guide text) + "labs" (one entry per week button;
@@ -110,22 +110,7 @@ window.CYBER_DATA = {
   ],
   "flowchartHwButton": "HW-CYBER FLOWCHART",
   "lockedSlots": {
-   "_help": "Week card buttons that stay LOCKED (grey, padlock) even when the week is open. Slots: LAB-1, LAB-2, LAB-3 (CMD), CS-TEST (ROLE-PLAY), HW (FLOWCHART). Delete a week's line to unlock its buttons.",
-   "15": [
-    "LAB-3",
-    "CS-TEST",
-    "HW"
-   ],
-   "16": [
-    "LAB-3",
-    "CS-TEST",
-    "HW"
-   ],
-   "17": [
-    "LAB-3",
-    "CS-TEST",
-    "HW"
-   ]
+   "_help": "Week card buttons that stay LOCKED (grey, padlock) even when the week is open. Slots: LAB-1, LAB-2, LAB-3 (CMD), CS-TEST (ROLE-PLAY), HW (FLOWCHART). Delete a week's line to unlock its buttons."
   },
   "reportWeeks": [
    11,
@@ -6676,6 +6661,88 @@ window.CYBER_DATA = {
     }
    ],
    "finalCheck": "Start → Tester → Findings Report → Critical? → (Normal Fix List) or (IT Manager → Engineer → Retest → Still Exploitable? → (Send Back) or (Close + Archive)) → End"
+  },
+  "Week17-Flowchart": {
+   "week": 17,
+   "topic": "Public Key Cryptography",
+   "toolbox": [
+    "Start",
+    "End",
+    "Sender Laptop",
+    "Certificate Authority",
+    "AES Key Generator",
+    "Public Key Lock",
+    "Receiver Private Key",
+    "Hash Checker",
+    "Process/Step",
+    "Decision/Diamond",
+    "Display/Screen",
+    "Arrow Connection Line",
+    "YES Connection Line",
+    "NO Connection Line"
+   ],
+   "title": "Public Key Cryptography: Cybersecurity Algorithm",
+   "algorithmIntro": "Omar must send Sara a confidential exam file over the internet. First he gets Sara's public key and checks her digital certificate with the Certificate Authority. If the certificate is not valid, the key may be fake, so Omar stops and does not send the file. If it is valid, the AES Key Generator creates a random session key, the file is encrypted with AES, and the AES key itself is locked with Sara's public key (hybrid encryption). A hacker who catches the package sees only gibberish. Sara uses her private key to unlock the AES key and decrypt the file. The Hash Checker then compares hashes: if they match, the file is safe to open; if not, the file was changed, so Sara rejects it and asks Omar to send it again.",
+   "flowchartTitle": "Public Key Cryptography: Hybrid Encryption Flowchart",
+   "steps": [
+    {
+     "step": 1,
+     "title": "Place Start>>1: Select Start and place it anywhere on the stage to begin your flowchart."
+    },
+    {
+     "step": 2,
+     "title": "The File is Ready>>1: Select Sender Laptop and place it after Start.>>2: Connect Start → Sender Laptop: Line Type: Arrow Connection Line>>3: Add text: Omar Prepares the Confidential File"
+    },
+    {
+     "step": 3,
+     "title": "Get the Public Key>>1: Select Certificate Authority and place it after Sender Laptop.>>2: Connect Sender Laptop → Certificate Authority: Line Type: Arrow Connection Line>>3: Add text: Get Sara Public Key and Certificate"
+    },
+    {
+     "step": 4,
+     "title": "Certificate Check (Decision)>>1: Select Decision/Diamond and place it after Certificate Authority.>>2: Connect Certificate Authority → Decision/Diamond: Line Type: Arrow Connection Line>>3: Add text: Is the Certificate Valid?"
+    },
+    {
+     "step": 5,
+     "title": "If NOT Valid>>1: Select Display/Screen and place it after the decision — this is the NO path.>>2: Connect NO → Display/Screen: Line Type: NO Connection Line>>3: Add text: Fake Key Warning - Do Not Send"
+    },
+    {
+     "step": 6,
+     "title": "If Valid>>1: Select AES Key Generator and place it after the decision — this is the YES path.>>2: Connect YES → AES Key Generator: Line Type: YES Connection Line>>3: Add text: Create a Random AES Session Key"
+    },
+    {
+     "step": 7,
+     "title": "Encrypt the File>>1: Select Process/Step and place it after AES Key Generator.>>2: Connect AES Key Generator → Process/Step: Line Type: Arrow Connection Line>>3: Add text: Encrypt the File With the AES Key"
+    },
+    {
+     "step": 8,
+     "title": "Lock the Session Key>>1: Select Public Key Lock and place it after Process/Step.>>2: Connect Process/Step → Public Key Lock: Line Type: Arrow Connection Line>>3: Add text: Encrypt the AES Key With Sara Public Key"
+    },
+    {
+     "step": 9,
+     "title": "Unlock and Decrypt>>1: Select Receiver Private Key and place it after Public Key Lock.>>2: Connect Public Key Lock → Receiver Private Key: Line Type: Arrow Connection Line>>3: Add text: Sara Unlocks the AES Key and Decrypts the File"
+    },
+    {
+     "step": 10,
+     "title": "Check the Hash>>1: Select Hash Checker and place it after Receiver Private Key.>>2: Connect Receiver Private Key → Hash Checker: Line Type: Arrow Connection Line>>3: Add text: Compare the File Hash"
+    },
+    {
+     "step": 11,
+     "title": "Integrity Check (Decision)>>1: Select Decision/Diamond and place it after Hash Checker.>>2: Connect Hash Checker → Decision/Diamond: Line Type: Arrow Connection Line>>3: Add text: Do the Hashes Match?"
+    },
+    {
+     "step": 12,
+     "title": "If NOT Matching>>1: Select Display/Screen and place it after the decision — this is the NO path.>>2: Connect NO → Display/Screen: Line Type: NO Connection Line>>3: Add text: File Was Changed - Reject and Ask to Resend"
+    },
+    {
+     "step": 13,
+     "title": "If Matching>>1: Select Display/Screen and place it after the decision — this is the YES path.>>2: Connect YES → Display/Screen: Line Type: YES Connection Line>>3: Add text: File is Safe - Open and Read It"
+    },
+    {
+     "step": 14,
+     "title": "Finish the Flowchart>>1: Select End and place it after the final results.>>2: Connect all final results → End: Line Type: Arrow Connection Line"
+    }
+   ],
+   "finalCheck": "Start → Sender Laptop → Certificate Authority → Valid? → (Fake Key Warning) or (AES Key → Encrypt File → Public Key Lock → Private Key Unlock → Hash Checker → Match? → (Reject + Resend) or (Open File)) → End"
   }
  },
  "roleplay": {
