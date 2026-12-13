@@ -5088,7 +5088,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
    Every week card shows five buttons (cyber-data.js -> book.slots): LAB-1, LAB-2, LAB-3, CS-TEST, HW.
      Weeks book.commandLabWeeks   LAB-n opens the Cyber Command Center lab "WK-<week>-L<n>" (cyber-data.js -> commandLabs);
                                   a lab id that is not in commandLabs shows a lock.
-     Weeks book.flowchartHwWeeks  the last button (HW-CYBER FLOWCHART) of weeks 10-16 opens "Week<same week>-Flowchart".
+     Weeks book.flowchartHwWeeks  the last button (HW-CYBER FLOWCHART) of weeks 10-17 opens "Week<same week>-Flowchart".
    Weeks book.flowchartWeeks    LAB-3 opens the Flowchart Tool on "Week<week-1>-Flowchart" (cyber-data.js -> flowcharts).
      Weeks book.aiWeeks           one "Load AI Lab" button (book.aiUrl).
      From week book.cmdFromWeek   LAB-3 = CMD role labs, CS-TEST = ROLE-PLAY.
@@ -9411,7 +9411,7 @@ CyberApp.module('flowchart', { page: 'lab', run: function (ctx) {
     'mobile phone': 'fas fa-mobile-screen', 'fingerprint scanner': 'fas fa-fingerprint',
     'face recognition scanner': 'fas fa-face-smile', 'process': 'fas fa-square'
   };
-  /* exact tool names of the Week 10-16 flowcharts (checked before the generic word matching below) */
+  /* exact tool names of the Week 10-17 flowcharts (checked before the generic word matching below) */
   const EXACT_ICONS = {
     'bank employee': 'fas fa-user-tie', 'badge reader': 'fas fa-id-card', 'role permission list': 'fas fa-list-check', 'server room door': 'fas fa-door-closed',
     'security camera': 'fas fa-video', 'alarm system': 'fas fa-bell',
@@ -9422,6 +9422,7 @@ CyberApp.module('flowchart', { page: 'lab', run: function (ctx) {
     'security alert feed': 'fas fa-satellite-dish', 'web server': 'fas fa-globe', 'test server': 'fas fa-flask', 'backup server': 'fas fa-hdd', 'patch manager': 'fas fa-wrench',
     'ethical hacker': 'fas fa-user-ninja', 'client manager': 'fas fa-handshake', 'scope document': 'fas fa-file-contract', 'testing laptop': 'fas fa-laptop-code', 'test log': 'fas fa-clipboard-list',
     'penetration tester': 'fas fa-user-ninja', 'findings report': 'fas fa-file-lines', 'it manager': 'fas fa-user-gear', 'security engineer': 'fas fa-screwdriver-wrench',
+    'sender laptop': 'fas fa-laptop', 'certificate authority': 'fas fa-certificate', 'aes key generator': 'fas fa-key', 'public key lock': 'fas fa-lock', 'receiver private key': 'fas fa-user-lock', 'hash checker': 'fas fa-hashtag',
     'process/step': 'fas fa-square'
   };
   function iconFor(name) {
